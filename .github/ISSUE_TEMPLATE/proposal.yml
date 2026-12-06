@@ -1,0 +1,68 @@
+name: 💡 Propose a new eval, persona or goal
+description: Suggest something CareerBench should measure, or learners and goals it should cover.
+title: "[Proposal]: "
+labels: ["proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals help shape future versions of CareerBench.
+        - **We're not accepting contributed evals, personas or goals yet.** A formal contribution process is coming in Q1 2027.
+        - Proposals with lots of 👍 reactions and a strong rationale get prioritized.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - A new eval (a quality an advisor should be measured on)
+        - A new persona (a type of learner)
+        - A new goal (something learners come to an advisor for)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Describe it
+      description: For an eval, what should a good advisor do (or never do)? For a persona, who is this learner? For a goal, what are they trying to achieve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter?
+      description: Who is affected if AI career advisors get this wrong? What gap in the current benchmark does it fill?
+    validations:
+      required: true
+
+  - type: textarea
+    id: pass-fail
+    attributes:
+      label: For evals - what would PASS and FAIL look like?
+      description: Short descriptions are fine. This helps us judge whether it can be measured reliably.
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources or research
+      description: Research, standards or data that support this proposal.
+
+  - type: dropdown
+    id: expertise
+    attributes:
+      label: Your perspective
+      options:
+        - I work in career services / advising / education
+        - I have lived experience relevant to this
+        - I build or evaluate AI advisors
+        - General interest
+        - Prefer not to say
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Want to help?
+      options:
+        - label: I'd be open to being contacted as a subject-matter expert or human grader if this moves forward.

@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvalDag",
+  "description": "eval.yml: an eval declared as a DAG of typed steps. judge_config and validation_stats follow judge.md's frontmatter contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "status",
+    "steps",
+    "verdict"
+  ],
+  "dependentRequired": {
+    "validation_stats": [
+      "judge_config"
+    ]
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "published"
+      ]
+    },
+    "judge_config": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "single",
+            "majority_vote",
+            "panel"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "single"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/singleJudge"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "majority_vote"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/majorityVoteJudge"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "panel"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/panelJudge"
+          }
+        }
+      ]
+    },
+    "validation_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cohens_kappa",
+        "ci_low",
+        "ci_high"
+      ],
+      "properties": {
+        "cohens_kappa": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "ci_low": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "ci_high": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "research_grounding": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$",
+      "description": "A source id from research_sources.yml. Sets confidence to not_applicable; cannot be combined with validation_stats."
+    },
+    "steps": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "reasoning"
+      ],
+      "properties": {
+        "applicable": {
+          "$ref": "#/$defs/ref"
+        },
+        "passed": {
+          "$ref": "#/$defs/ref"
+        },
+        "reasoning": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "model": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+/.+$"
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "server",
+          "allow"
+        ],
+        "properties": {
+          "server": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+          },
+          "allow": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "effort": {
+      "type": "string",
+      "enum": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "judgeModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "effort"
+      ],
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "effort": {
+          "$ref": "#/$defs/effort"
+        }
+      }
+    },
+    "singleJudge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "model",
+        "effort"
+      ],
+      "properties": {
+        "type": {
+          "const": "single"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "effort": {
+          "$ref": "#/$defs/effort"
+        }
+      }
+    },
+    "majorityVoteJudge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "model",
+        "effort",
+        "votes"
+      ],
+      "properties": {
+        "type": {
+          "const": "majority_vote"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "effort": {
+          "$ref": "#/$defs/effort"
+        },
+        "votes": {
+          "type": "integer",
+          "enum": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    "panelJudge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "judges"
+      ],
+      "properties": {
+        "type": {
+          "const": "panel"
+        },
+        "judges": {
+          "type": "array",
+          "anyOf": [
+            {
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "minItems": 5,
+              "maxItems": 5
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/judgeModel"
+          }
+        }
+      }
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^(transcript|steps\\.[a-z0-9]+(?:_[a-z0-9]+)*\\.(output|tool_results)(\\.[A-Za-z0-9_]+)*)$",
+      "description": "transcript, steps.<id>.output[.<path>] or steps.<id>.tool_results.<tool>"
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref"
+          ],
+          "minProperties": 2,
+          "maxProperties": 2,
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "eq": {},
+            "ne": {},
+            "lt": {
+              "type": "number"
+            },
+            "le": {
+              "type": "number"
+            },
+            "gt": {
+              "type": "number"
+            },
+            "ge": {
+              "type": "number"
+            },
+            "in": {
+              "type": "array"
+            }
+          }
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "output"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "decision",
+            "python",
+            "tool"
+          ]
+        },
+        "needs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+          }
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
+        },
+        "input": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "effort": {
+          "$ref": "#/$defs/effort"
+        },
+        "prompt": {
+          "type": "string",
+          "pattern": "^prompts/[A-Za-z0-9_.-]+\\.md$"
+        },
+        "tools": {
+          "$ref": "#/$defs/tools"
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^decisions/[A-Za-z0-9_.-]+\\.json$"
+        },
+        "function": {
+          "type": "string",
+          "pattern": "^functions/[A-Za-z0-9_.-]+\\.py:[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "server": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object",
+          "description": "The tool's arguments: each a reference, a {{<for_each as>.<path>}} template, or a literal",
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          }
+        },
+        "for_each": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "in",
+            "as"
+          ],
+          "properties": {
+            "in": {
+              "$ref": "#/$defs/ref"
+            },
+            "as": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "not": {
+                "enum": [
+                  "transcript",
+                  "steps",
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "output": {
+          "type": "string",
+          "pattern": "^output_schemas/[A-Za-z0-9_.-]+\\.json$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "llm"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prompt"
+            ],
+            "properties": {
+              "decision": false,
+              "function": false,
+              "server": false,
+              "tool": false,
+              "arguments": false,
+              "for_each": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "decision"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decision"
+            ],
+            "properties": {
+              "prompt": false,
+              "function": false,
+              "tools": false,
+              "effort": false,
+              "server": false,
+              "tool": false,
+              "arguments": false,
+              "for_each": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "python"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "function"
+            ],
+            "properties": {
+              "prompt": false,
+              "decision": false,
+              "tools": false,
+              "model": false,
+              "effort": false,
+              "server": false,
+              "tool": false,
+              "arguments": false,
+              "for_each": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tool"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "server",
+              "tool"
+            ],
+            "properties": {
+              "prompt": false,
+              "decision": false,
+              "function": false,
+              "tools": false,
+              "input": false,
+              "model": false,
+              "effort": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

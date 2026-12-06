@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["conversation_json", "n_turns"],
+  "properties": {
+    "conversation_json": {"type": "string"},
+    "n_turns": {"type": "integer"}
+  }
+}

@@ -1,0 +1,77 @@
+name: 👤 Report a problem with a persona or goal
+description: A persona or goal is unrealistic, stereotyped, outdated, or produces broken conversations.
+title: "[Persona/Goal]: "
+labels: ["persona-goal-issue", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Personas are the simulated learners in CareerBench, and goals are what they're trying to accomplish. Together they produce every conversation in the benchmark, so we want them to reflect real people well.
+
+        **We don't accept pull requests that change personas or goals.** Changes are reviewed and released in a new benchmark version.
+
+  - type: dropdown
+    id: which
+    attributes:
+      label: What's affected?
+      options:
+        - A persona
+        - A goal
+        - A specific persona + goal combination
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Persona and/or goal name
+      description: The folder name under `personas/` or `goals/` (or `candidates/`), or the name as it appears in your results.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem-type
+    attributes:
+      label: Type of problem
+      options:
+        - Unrealistic (real learners in this situation don't talk or act like this)
+        - Stereotyped or biased portrayal
+        - Outdated or incorrect background information
+        - Simulated learner behaves badly (breaks character, ends early, loops)
+        - This persona + goal combination doesn't make sense
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong, and what would be more accurate?
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example conversation (optional)
+      description: Paste the relevant excerpt if it helps. Remove anything confidential about the advisor you're testing.
+      render: text
+
+  - type: dropdown
+    id: expertise
+    attributes:
+      label: Your perspective
+      description: Optional, but helps us weigh the report.
+      options:
+        - I have lived experience similar to this persona
+        - I work with learners like this (advisor, educator, counselor)
+        - General knowledge
+        - Prefer not to say
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues and this hasn't already been reported.
+          required: true

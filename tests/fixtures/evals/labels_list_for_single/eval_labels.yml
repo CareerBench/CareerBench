@@ -1,0 +1,4 @@
+evals:
+  list_for_single:
+    content_category: [resume]
+    skill_area: [domain_guidance]

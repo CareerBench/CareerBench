@@ -1,0 +1,16 @@
+{
+  "state": {
+    "ref": "transcript"
+  },
+  "questions": {
+    "for_each": {
+      "in": "input.items",
+      "as": "item",
+      "id": "item_{{item.id}}",
+      "question": {
+        "type": "noul",
+        "instructions": "Item {{item.text}} is relevant."
+      }
+    }
+  }
+}

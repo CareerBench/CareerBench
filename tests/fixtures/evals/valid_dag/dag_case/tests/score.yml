@@ -1,0 +1,8 @@
+cases:
+- name: two answers pass
+  input:
+    answers:
+      a: {}
+      b: {}
+  expected:
+    passed: true

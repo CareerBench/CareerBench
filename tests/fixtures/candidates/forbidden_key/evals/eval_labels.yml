@@ -1,0 +1,3 @@
+evals:
+  has_judge_config:
+    theme: [clarify]

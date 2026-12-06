@@ -1,0 +1,4 @@
+evals:
+  labeled:
+    content_category: [resume, job_search]
+    skill_area: domain_guidance

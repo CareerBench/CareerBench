@@ -1,0 +1,5 @@
+goals:
+  unknown_value:
+    content_category: [job_search]
+    goal_type: brainstorm
+    journey_stage: explore

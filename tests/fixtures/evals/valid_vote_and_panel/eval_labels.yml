@@ -1,0 +1,4 @@
+evals:
+  vote_and_panel:
+    content_category: [interview]
+    skill_area: domain_guidance

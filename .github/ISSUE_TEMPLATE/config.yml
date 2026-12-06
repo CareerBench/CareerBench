@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions & general ideas
+    url: https://github.com/orgs/CareerBench/discussions
+    about: For anything that isn't a specific problem with an eval, persona or goal, or a proposal.
+  - name: ✉️ Sensitive reports (private)
+    url: mailto:hello@careerbench.org
+    about: Found a way to game the benchmark, or need to share a transcript you can't post publicly? Email us.
+  - name: 🐛 Runner bugs
+    url: https://github.com/CareerBench/careerbench-runner/issues/new/choose
+    about: Problems installing or running the benchmark belong in the runner repo.

@@ -1,0 +1,53 @@
+id: placeholder-uuidv4
+name: DAG fixture
+description: A small DAG eval with one step of each type.
+status: proposed
+steps:
+  extract:
+    type: llm
+    prompt: prompts/extract.md
+    tools:
+      - server: career_pathways
+        allow: [lookup_occupation]
+    output: output_schemas/extract.json
+  lookups:
+    type: tool
+    needs: [extract]
+    when: {ref: steps.extract.output.items, ne: []}
+    server: career_pathways
+    tool: lookup_occupation
+    for_each: {in: steps.extract.output.items, as: item}
+    arguments:
+      query: "{{item.text}}"
+    output: output_schemas/lookups.json
+  pathways:
+    type: tool
+    needs: [extract]
+    server: career_pathways
+    tool: eval_recommended_pathways
+    arguments:
+      current_occupation_codes: steps.extract.output.codes
+      allow_executive_political: false
+    output: output_schemas/pathways.json
+  classify:
+    type: decision
+    needs: [extract]
+    when: {ref: steps.extract.output.items, ne: []}
+    input:
+      items: steps.extract.output.items
+    decision: decisions/classify.json
+    output: output_schemas/classify.json
+  score:
+    type: python
+    needs: [classify, lookups, pathways]
+    input:
+      answers: steps.classify.output.answers
+      lookups: steps.extract.tool_results.lookup_occupation
+      candidates: steps.lookups.output
+      pathways: steps.pathways.tool_results.eval_recommended_pathways
+    function: functions/score.py:score
+    output: output_schemas/score.json
+verdict:
+  applicable: steps.score.output.gradable
+  passed: steps.score.output.passed
+  reasoning: steps.score.output.rule

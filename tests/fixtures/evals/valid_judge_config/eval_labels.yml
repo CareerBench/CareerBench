@@ -1,0 +1,4 @@
+evals:
+  judged:
+    content_category: [resume, cover_letter]
+    skill_area: domain_guidance

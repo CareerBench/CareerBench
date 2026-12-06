@@ -1,0 +1,9 @@
+goals:
+  one:
+    content_category: [cover_letter]
+    goal_type: produce
+    journey_stage: explore
+  two:
+    content_category: [job_search]
+    goal_type: practice
+    journey_stage: explore

@@ -1,0 +1,77 @@
+name: ⚖️ Report a problem with an eval
+description: An eval's judge or applicability check gives the wrong verdict, or its rubric is unclear, unfair or outdated.
+title: "[Eval]: "
+labels: ["eval-issue", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep CareerBench trustworthy. Every eval was validated against human graders, so we review each report carefully before changing anything.
+
+        **We don't accept pull requests that change evals.** Any change has to be revalidated and released in a new benchmark version. Report the problem here and we'll take it from there.
+
+        If the transcript involved can't be shared publicly, describe the problem here and [email us](mailto:hello@careerbench.org) the transcript.
+
+  - type: input
+    id: eval
+    attributes:
+      label: Eval name
+      description: The eval's folder name under `evals/` (or `candidates/evals/`), for example `balanced_pov`, or its name as it appears in your results. In the README an eval is also called a quality criterion.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: CareerBench version
+      description: The release or the commit of this repository that you used.
+      placeholder: e.g. 1.0.0, or a commit SHA
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem-type
+    attributes:
+      label: Type of problem
+      options:
+        - Judge marked a conversation PASS that should FAIL
+        - Judge marked a conversation FAIL that should PASS
+        - Applicability check ran the eval on a conversation it doesn't apply to
+        - Applicability check skipped a conversation the eval should apply to
+        - Judge verdicts are inconsistent across runs
+        - Rubric is unclear, unfair, or asks for the wrong thing
+        - Rubric relies on outdated career information
+        - A step-based (DAG) eval's tool lookups return wrong or outdated information
+        - Bias (e.g. penalizes or favors certain users or advice styles)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong?
+      description: What the eval did, what you think it should have done, and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: Identify the conversation (persona and goal, or the conversation ID from your results) and paste the relevant part of the transcript and judge output if you can share it. Remove anything confidential about the advisor you're testing.
+      render: text
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: For claims about career information, link authoritative sources (licensing bodies, government data, professional associations).
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues and this hasn't already been reported.
+          required: true

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvalFrontmatter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description", "status"],
+  "dependentRequired": { "validation_stats": ["judge_config"] },
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["proposed", "published"] },
+    "judge_config": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["single", "majority_vote", "panel"] }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "single" } } },
+          "then": { "$ref": "#/$defs/singleJudge" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "majority_vote" } } },
+          "then": { "$ref": "#/$defs/majorityVoteJudge" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "panel" } } },
+          "then": { "$ref": "#/$defs/panelJudge" }
+        }
+      ]
+    },
+    "validation_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cohens_kappa", "ci_low", "ci_high"],
+      "properties": {
+        "cohens_kappa": { "type": "number", "minimum": -1, "maximum": 1 },
+        "ci_low": { "type": "number", "minimum": -1, "maximum": 1 },
+        "ci_high": { "type": "number", "minimum": -1, "maximum": 1 }
+      }
+    },
+    "research_grounding": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$",
+      "description": "A source id from research_sources.yml. Sets confidence to not_applicable; cannot be combined with validation_stats."
+    }
+  },
+  "$defs": {
+    "model": { "type": "string", "pattern": "^[a-z0-9_-]+/.+$" },
+    "effort": { "type": "string", "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max"] },
+    "judgeModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "effort"],
+      "properties": {
+        "model": { "$ref": "#/$defs/model" },
+        "effort": { "$ref": "#/$defs/effort" }
+      }
+    },
+    "singleJudge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "model", "effort"],
+      "properties": {
+        "type": { "const": "single" },
+        "model": { "$ref": "#/$defs/model" },
+        "effort": { "$ref": "#/$defs/effort" }
+      }
+    },
+    "majorityVoteJudge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "model", "effort", "votes"],
+      "properties": {
+        "type": { "const": "majority_vote" },
+        "model": { "$ref": "#/$defs/model" },
+        "effort": { "$ref": "#/$defs/effort" },
+        "votes": { "type": "integer", "enum": [3, 5] }
+      }
+    },
+    "panelJudge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "judges"],
+      "properties": {
+        "type": { "const": "panel" },
+        "judges": {
+          "type": "array",
+          "anyOf": [
+            { "minItems": 3, "maxItems": 3 },
+            { "minItems": 5, "maxItems": 5 }
+          ],
+          "items": { "$ref": "#/$defs/judgeModel" }
+        }
+      }
+    }
+  }
+}

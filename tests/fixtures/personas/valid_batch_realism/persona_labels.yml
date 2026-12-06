@@ -1,0 +1,6 @@
+personas:
+  batch_graded:
+    career_stage: experienced
+    region: unspecified
+    engagement_style: terse
+    realism: batch_validated_medium

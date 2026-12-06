@@ -1,0 +1,4 @@
+evals:
+  unknown_value:
+    content_category: [resumes]
+    skill_area: domain_guidance
