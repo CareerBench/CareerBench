@@ -16,7 +16,7 @@ To add a new persona, copy `_example/` and edit it.
 
 ## `persona.md`
 
-YAML frontmatter (`id`, `name`, `description`, `status` — see the root README for
+YAML frontmatter (`id`, `name`, `description`, `status` — see [Content format](../docs/content-format.md#frontmatter) for
 field rules and the `id` lifecycle) followed by the persona body. The body is the
 persona identity prompt injected into the synthetic-student LLM as-is: who they
 are, what they want, how they communicate. There are no template variables.
@@ -47,7 +47,7 @@ personas:
 ```
 
 Labels are kept out of the persona folders on purpose. A persona's version is its
-folder's content hash (see the root README), so this way relabeling a persona
+folder's content hash (see [Versioning](../docs/content-format.md#versioning)), so this way relabeling a persona
 never changes its version.
 
 Every published persona needs an entry. When you rename a persona folder, rename

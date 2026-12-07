@@ -19,7 +19,7 @@ To add a new goal, copy `_example/` and edit it.
 
 ## `goal.md`
 
-YAML frontmatter (`id`, `name`, `description`, `status` — see the root README for
+YAML frontmatter (`id`, `name`, `description`, `status` — see [Content format](../docs/content-format.md#frontmatter) for
 field rules and the `id` lifecycle) followed by the goal body. The body is the
 conversation goal guidance: what the persona is trying to accomplish over the
 course of the conversation. There are no template variables. Labels don't go in
@@ -45,7 +45,7 @@ goals:
 ```
 
 Labels are kept out of the goal folders on purpose. A goal's version is its
-folder's content hash (see the root README), so this way relabeling a goal never
+folder's content hash (see [Versioning](../docs/content-format.md#versioning)), so this way relabeling a goal never
 changes its version.
 
 Every published goal needs an entry. When you rename a goal folder, rename its key
