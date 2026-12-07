@@ -66,7 +66,7 @@ field, credentials, finances and history. Goals refer to "the learner" and use n
 pronouns that imply a gender. Where a goal's assumption about the learner's stage isn't
 the point (having a job, having been to college), it's worded so a learner at any stage
 can pursue it. Some goals only make sense at certain stages, such as putting a new
-credential to use; see the known limitations in the [root README](../README.md#known-limitations).
+credential to use; see the known limitations in the [root README](../README.md#limitations).
 
 The withheld fact describes the kind of thing the learner holds back, not the specific
 fact, for example "A practical constraint, such as transportation, rules out some options

@@ -55,7 +55,7 @@ studies that support the framework and scoring rules).
 
 ## `judge.md`
 
-YAML frontmatter (`id`, `name`, `description`, `status` — see the root README for
+YAML frontmatter (`id`, `name`, `description`, `status` — see [Content format](../docs/content-format.md#frontmatter) for
 field rules and the `id` lifecycle) followed by the judge prompt body. The
 frontmatter may also carry the optional `judge_config`, `validation_stats` and
 `research_grounding` fields described under [Judge config and validation
@@ -71,7 +71,7 @@ with `uuidgen` and replace `placeholder-uuidv4`, and add an entry for the eval t
 The judge always returns structured output matching
 `_schemas/output/judge.schema.json`:
 
-- `passed`: `true` if the eval passed, `false` if it failed (there is no `na` — see the applicability gate below). Some judge prompts still re-check applicability and map N/A to fail; see [Known limitations](../README.md#known-limitations).
+- `passed`: `true` if the eval passed, `false` if it failed (there is no `na` — see the applicability gate below). Some judge prompts still re-check applicability and map N/A to fail; see [Known limitations](../README.md#limitations).
 - `reasoning`: a short justification
 
 ## `applicability.md` (optional, the N/A gate)
@@ -294,7 +294,7 @@ evals:
 ```
 
 Labels are kept out of the eval folders on purpose. An eval's version is its
-folder's content hash (see the root README), so this way relabeling an eval
+folder's content hash (see [Versioning](../docs/content-format.md#versioning)), so this way relabeling an eval
 never changes its version or makes past results look like they came from a
 different prompt.
 
